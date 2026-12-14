@@ -1,0 +1,75 @@
+meta:
+  project_name: "<项目代号>"
+  ssot_version: "v1.0"
+  stage: "EVT_X2D_PROTOTYPE"   # 明确区分：EVT_X2D样机 vs MP_注塑量产
+  printer_target: "Bambu_Lab_X2D"
+
+coordinate_system:             # ME 唯一拥有，全体强制对齐
+  unit: "mm"
+  origin: "底面(Z=0) × 左右对称面(X=0) × 背面基准面(Y=0)"
+  axes: "+X右 / +Y前(面向用户) / +Z上"
+  angle_convention: "右手定则，俯仰角明确标出参考轴与正负向"
+
+envelope_and_splits:           # ME 下发给 ID 的硬边界
+  max_overall_mm: [L, W, H]
+  x2d_single_nozzle_safe_mm: [245, 245, 250]
+  x2d_dual_nozzle_safe_mm: [225, 245, 250]
+  allowed_seam_planes: ["X=0对称拼缝", "Z=18底部止口缝"]
+
+cots_components:               # EE Phase A 锁定，到货后必须用游标卡尺回填实测值
+  - id: "COMP-001"
+    name: "<示例：离心风机 / 开关电源模块>"
+    mpn_or_sku: "<精确料号或次日达现货SKU，禁写待定>"
+    stock_source: "WORKSHOP_STOCK | NEXT_DAY_BUY | PCB_FAB_48H"
+    nominal_size_mm: [L, W, H]         # 详情页标称尺寸
+    measured_caliper_mm: [L, W, H]     # Day 3 到货游标卡尺实测尺寸（填完才准打整壳！）
+    mount_holes_local_mm: [[x1,y1,d], [x2,y2,d]]
+    cable_exit_dir: "-Y"
+    cable_bend_keepout_mm: 20
+    power_loss_w: 15.5
+    max_operating_temp_c: 85
+
+test_coupons_calibration:      # Day 6 拓竹 X2D 局部试样块实测公差回填（改这里整机联动）
+  heatset_m3_hole_mm: 4.10
+  step_lip_clearance_xy_mm: 0.22
+  sliding_part_clearance_mm: 0.35
+  seal_groove_compression_pct: 25
+
+pinout_and_firmware:           # EE ↔ FW Day 3 死锁引脚与控制契约
+  mcu_board: "<示例：ESP32-S3-DevKitC-1>"
+  pins:
+    - net: "PWM_FAN_L"
+      gpio: "GPIO4"
+      active_level: "HIGH"
+      freq_hz: 20000
+      fail_safe_state: "LOW (硬下拉10k)"
+  safety_limits:
+    max_outlet_temp_c: 50.0
+    watchdog_timeout_ms: 500
+
+interfaces:                    # 跨岗位死锁接口（ID/ME/EE 三方签收）
+  - id: "IF-001"
+    name: "<示例：双ToF光学窗口>"
+    owner: "ME"
+    consumers: ["ID", "EE"]
+    world_center_mm: [[xL, yL, zL], [xR, yR, zR]]
+    orientation_deg: {pitch: -23.0, yaw_L: -10.0, yaw_R: 10.0}
+    aperture_keepout_mm: "FOV 18°全锥体无遮挡"
+    signed_by: ["ME@v1.0", "EE@v1.0", "ID@v1.0"]
+
+pcb_contracts:                 # ME 锁板框/孔位/限高 -> EE 严格遵守
+  - pcb_id: "PCB-MAIN"
+    outline_file: "03_ME/cad/PCB_MAIN_outline_v1.0.dxf"
+    origin_in_world_mm: [x, y, z]
+    thickness_mm: 1.6
+    mount_holes_mm: [[x, y, 3.2]]
+    keepout_zones: ["板边3.0mm禁布", "螺丝头Ø6.5mm禁布"]
+    max_height_top_mm: 22.0
+    max_height_bot_mm: 5.0
+
+thermal_and_safety:            # EE 与 ME 唯一共享热边界，禁止两套数字
+  ambient_max_c: 32
+  enclosure_internal_loss_w: 21.5
+  max_chamber_air_temp_c: 62
+  isolation_creepage_mm: 6.4
+  isolation_clearance_mm: 4.0

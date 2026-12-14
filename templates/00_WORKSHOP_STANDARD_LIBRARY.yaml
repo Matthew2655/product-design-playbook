@@ -1,0 +1,75 @@
+workshop_profile:
+  name: "个人硬件研发工作室"
+  restock_sla: "常用工具与标准零配件次日达（T+1）"
+  primary_3d_printer:
+    model: "Bambu Lab X2D"
+    nozzles_mm: [0.4, 0.6]         # 标配硬化钢喷嘴，碳纤耗材优先 0.4/0.6
+    single_nozzle_safe_mm: [245, 245, 250]
+    dual_nozzle_safe_mm: [225, 245, 250]
+    chamber_temp_max_c: 65
+    hotend_temp_max_c: 300
+
+# 1. ME 强制优先选用的标准紧固件（统一公制，拒绝混用杂牌规格）
+standard_fasteners:
+  heatset_inserts:
+    - spec: "M2.5 x L4 x OD3.5"
+      cad_hole_dia_mm: 3.2
+      cad_boss_od_min_mm: 7.0
+      use_for: "PCB 载板固定、小型传感器支架"
+    - spec: "M3 x L5 x OD4.6/5.0"
+      cad_hole_dia_mm: 4.1
+      cad_boss_od_min_mm: 9.0
+      use_for: "主壳体拼接、内部骨架、大件/配重固定（主力标准件）"
+    - spec: "M4 x L6 x OD6.0"
+      cad_hole_dia_mm: 5.5
+      cad_boss_od_min_mm: 11.5
+      use_for: "重型结构承重或金属支架紧固"
+  screws:
+    - "M2.5 内六角圆柱头/盘头（长度 6/8/10 mm，304不锈钢）"
+    - "M3 内六角圆柱头/沉头（长度 6/8/10/12/16/20 mm，304不锈钢）"
+  seals_and_magnets:
+    - "硅胶 O 型圈/实心密封条（线径 Ø2.0 / Ø2.5 / Ø3.0 mm，压缩率 20~30%）"
+    - "N52 钕铁硼圆片磁铁（Ø6×3 mm / Ø8×3 mm，霍尔检测与磁吸快拆）"
+
+# 2. EE/ME 优先选用的标准接插件与线规（杜绝乱选买不到的冷门端子）
+standard_connectors_and_wires:
+  signal_low_power:
+    - "JST SH 1.0mm（≤1A，小型 I2C 传感器如 ToF）"
+    - "JST PH 2.0mm（≤2A，按键/LED/霍尔/NTC）"
+    - "JST XH 2.54mm（≤3A，信号与小风扇主力连接器）"
+  medium_high_power:
+    - "XT30 / XT60（直流大电流 15A~30A，电池与直流主总线）"
+    - "VH 3.96mm / KF301 接线端子 / WAGO 221 快速接头（强电/大电流负载）"
+  wires:
+    - "24–26 AWG 硅胶软线（信号、传感器、LED）"
+    - "18–20 AWG 硅胶软线（24V 风机、中等直流负载）"
+    - "14–16 AWG 高温硅胶线/特氟龙耐温线（≥180℃ 发热体与 AC 主线）"
+
+# 3. EE/FW 优先选用的极速验证核心平台（EVT 一次点亮）
+preferred_evt_platforms:
+  mcu_devkits:
+    - "ESP32-S3-DevKitC / XIAO ESP32S3（自带 USB-C、Wi-Fi/BLE、丰富 PWM/I2C）"
+    - "STM32G0 / STM32F4 核心板（高可靠工业家电定时与控制）"
+  power_modules:
+    - "成熟工业裸板电源（明纬/金升阳 5V/12V/24V 现货模块）"
+    - "USB-C PD 诱骗模块（5V/9V/12V/20V 现货模块，低压便携设备首选）"
+
+# 4. 拓竹 X2D 常备工程耗材库（按最高工况温度选材）
+x2d_filaments:
+  appearance_room_temp: ["Matte PLA", "PETG-HF", "ASA（65℃恒温仓类注塑）", "ABS"]
+  structural_rigid: ["PETG-CF", "PA6-CF", "PAHT-CF"]
+  high_temp_zone: ["PC", "PC-FR（阻燃）", "PAHT-CF", "PPA-CF"]
+  elastomer_seal: ["TPU 95A", "TPU 85A"]
+  breakaway_or_soluble_support: ["Support for PLA/PETG", "HIPS（配ABS/ASA）", "Support for PA/PET"]
+
+# 5. 工作室装配与实测能力声明（QA 编写 SOP 与 VER 矩阵时可直接调用）
+workshop_capabilities:
+  measurement_and_test:
+    - "数显游标卡尺（到货实物尺寸复测回填 SSOT）"
+    - "可调恒压限流直流电源 + 万用表 + 示波器（防烧机限流首启与波形排查）"
+    - "红外热像仪 / K 型热电偶测温仪（满载温升与热区安全验证）"
+    - "分贝计 / 风速计 / 电子秤（声学、气动与配重/倾翻角验证）"
+  fabrication_and_finish:
+    - "恒温烙铁 + 专用热熔铜螺母压装头 + 压线钳 + 热风枪"
+    - "水砂打磨（400~1000目）+ 补土 + 哑光漆后处理（V1.0 展示级外观）"
+    - "硅胶密封/灌封胶防水工艺 + 常规钻孔攻丝与铝型材简易加工"
